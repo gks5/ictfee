@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GKS ICT – Monthly Fee</title>
+<style>
+:root{--bg:#f5f8ff;--card:#fff;--tx:#1b2030;--mu:#6b7389;--bd:#e3e6ef;--ac:#2f5bea;--ac2:#6f93ff;--ok:#168a4a;--okbg:#e4f6ea;--due:#c4351f;--duebg:#fdeae6;--shadow:0 10px 30px rgba(47,91,234,.08);--bin:rgba(47,91,234,.10)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1422;--card:#1b2030;--tx:#eceffa;--mu:#98a1bb;--bd:#2c3348;--ac:#6f93ff;--ac2:#a5b8ff;--ok:#4cd081;--okbg:#14301f;--due:#ff8a76;--duebg:#3a1b17;--shadow:0 10px 30px rgba(0,0,0,.35);--bin:rgba(111,147,255,.16)}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background-color:var(--bg);background-image:radial-gradient(1200px 600px at 10% -10%,rgba(47,91,234,.10),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(111,147,255,.12),transparent 60%),radial-gradient(800px 500px at 50% 120%,rgba(47,91,234,.08),transparent 60%);background-attachment:fixed;background-repeat:no-repeat}
+#themeToggle{position:fixed;top:14px;left:14px;z-index:50;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:var(--shadow);cursor:pointer;font-size:17px;line-height:1;transition:background .2s,transform .2s,box-shadow .2s}
+#themeToggle:hover{transform:scale(1.08)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1422;--card:#1b2030;--tx:#eceffa;--mu:#98a1bb;--bd:#2c3348;--ac:#6f93ff;--ac2:#a5b8ff;--ok:#4cd081;--okbg:#14301f;--due:#ff8a76;--duebg:#3a1b17;--shadow:0 10px 30px rgba(0,0,0,.35);--bin:rgba(111,147,255,.16)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f8ff;--card:#fff;--tx:#1b2030;--mu:#6b7389;--bd:#e3e6ef;--ac:#2f5bea;--ac2:#6f93ff;--ok:#168a4a;--okbg:#e4f6ea;--due:#c4351f;--duebg:#fdeae6;--shadow:0 10px 30px rgba(47,91,234,.08);--bin:rgba(47,91,234,.10)}
+:root[data-theme="dark"] .card.lit{box-shadow:0 0 0 2px rgba(255,255,255,.25) inset,0 0 14px 4px rgba(255,255,255,.45),0 0 32px 8px rgba(255,225,140,.85),0 0 65px 18px rgba(255,200,90,.65),0 0 110px 32px rgba(255,175,60,.45),0 18px 55px rgba(0,0,0,.6)}
+:root[data-theme="dark"] #ict-bg svg{opacity:.65;filter:drop-shadow(0 0 8px currentColor)}
+#langSwitch{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+#langSwitch button{width:auto;margin:0;padding:6px 12px;border-radius:999px;border:none;background:transparent;color:var(--mu);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+#langSwitch button.on{background:var(--ac);color:#fff}
+#langSwitch button:hover:not(.on){background:var(--bg)}
+#ict-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+#ict-bg svg{position:absolute;width:90px;height:90px;opacity:.55;animation:float 9s ease-in-out infinite;filter:drop-shadow(0 0 6px currentColor)}
+#ict-bg svg:nth-child(1){color:#2f5bea;top:8%;left:6%;animation-delay:0s}
+#ict-bg svg:nth-child(2){color:#168a4a;top:14%;right:7%;animation-delay:1.2s}
+#ict-bg svg:nth-child(3){color:#c4351f;top:46%;left:4%;animation-delay:2.4s}
+#ict-bg svg:nth-child(4){color:#a855f7;top:50%;right:5%;animation-delay:3.6s}
+#ict-bg svg:nth-child(5){color:#ea8c00;bottom:10%;left:9%;animation-delay:4.8s}
+#ict-bg svg:nth-child(6){color:#e11d8f;bottom:8%;right:8%;animation-delay:6s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+#bin-bg{position:fixed;inset:0;z-index:-3;pointer-events:none;overflow:hidden}
+#bin-bg span{position:absolute;font-family:"Courier New",monospace;font-weight:700;color:var(--bin);user-select:none;animation:rise linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110vh);opacity:0}}
+@media(max-width:640px){
+  #ict-bg svg{width:58px;height:58px;opacity:.5}
+  #ict-bg svg:nth-child(1){top:6%;left:2%}
+  #ict-bg svg:nth-child(2){top:12%;right:2%}
+  #ict-bg svg:nth-child(3){top:44%;left:-2%}
+  #ict-bg svg:nth-child(4){top:48%;right:-2%}
+  #ict-bg svg:nth-child(5){bottom:8%;left:3%}
+  #ict-bg svg:nth-child(6){bottom:6%;right:3%}
+}
+@media(prefers-reduced-motion:reduce){#ict-bg svg,#bin-bg span{animation:none}}
+#main{opacity:0;transition:opacity .6s ease}
+#main.show{opacity:1}
+.w{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px;text-align:center}
+.sub{color:var(--mu);font-size:13px;text-align:center;margin-bottom:16px}
+.card{position:relative;background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--shadow);isolation:isolate;transition:box-shadow .45s ease,transform .45s ease}
+.card::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:20px;background:conic-gradient(#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#9400d3,#ff0000);background-size:200% 200%;animation:rainbow 6s linear infinite;filter:blur(0.5px)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;background:var(--card)}
+@keyframes rainbow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.card.lit{box-shadow:0 0 0 2px rgba(255,255,255,.55) inset,0 0 12px 3px rgba(255,255,255,.55),0 0 28px 6px rgba(255,220,130,.75),0 0 55px 14px rgba(255,200,90,.55),0 0 95px 28px rgba(255,180,70,.35),0 18px 50px rgba(47,91,234,.25);transform:translateY(-2px)}
+.card.lit::before{filter:blur(2px);animation-duration:1.8s}
+@media(prefers-reduced-motion:reduce){.card,.card.lit{transition:none}.card::before{animation:none}}
+label{display:block;margin-top:14px;font-weight:600;font-size:14px}
+input,select{width:100%;padding:11px 12px;margin-top:6px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(47,91,234,.15)}
+button{width:100%;padding:13px;margin-top:20px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:none;border-radius:10px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px rgba(47,91,234,.25)}
+button:disabled{background:#999;cursor:not-allowed;box-shadow:none}
+.msg{margin-top:14px;padding:10px;border-radius:8px;font-size:14px;text-align:center;display:none}
+.msg.ok{display:block;background:var(--okbg);color:var(--ok)}
+.msg.err{display:block;background:var(--duebg);color:var(--due)}
+.left{margin-top:10px;font-size:13px;color:var(--mu);text-align:center}
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:radial-gradient(circle at 50% 40%,#2f5bea,#0f1a4a);color:#fff;transition:opacity .7s ease,visibility .7s ease}
+#intro.out{opacity:0;visibility:hidden}
+.logo{width:130px;height:130px;position:relative}
+.logo svg{width:100%;height:100%}
+.ring{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;animation:draw 1.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mono{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;letter-spacing:2px;opacity:0;transform:scale(.4);animation:pop .7s .9s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.ttl{font-size:24px;font-weight:700;display:flex;flex-wrap:wrap;justify-content:center;text-align:center}
+.ttl span{opacity:0;transform:translateY(14px);white-space:pre;animation:up .5s forwards;animation-delay:calc(1.4s + var(--i)*.06s)}
+@keyframes up{to{opacity:1;transform:none}}
+.tag{opacity:0;font-size:14px;color:#cfd8ff;animation:up .6s 2.4s forwards}
+@media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+
+<button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Dark / Light">🌙</button>
+
+<div id="langSwitch" role="group" aria-label="Language">
+  <button data-lang="bn" class="on">🇧🇩 বাংলা</button>
+  <button data-lang="en">🇬🇧 English</button>
+</div>
+
+<div id="bin-bg" aria-hidden="true"></div>
+
+<div id="ict-bg" aria-hidden="true">
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 58V34"/><path d="M20 12a18 18 0 0 1 24 0"/><path d="M26 18a10 10 0 0 1 12 0"/><circle cx="32" cy="28" r="3"/><path d="M32 34 22 44"/><path d="M32 34l10 10"/></svg>
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="16" r="6"/><circle cx="14" cy="44" r="6"/><circle cx="50" cy="44" r="6"/><path d="M32 22v8M32 30 18 40M32 30l14 10"/></svg>
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="18" width="28" height="28" rx="3"/><path d="M24 12v6M32 12v6M40 12v6M24 46v6M32 46v6M40 46v6M12 24h6M12 32h6M12 40h6M46 24h6M46 32h6M46 40h6"/><path d="M28 30h2v-3M36 34h-2v3"/></svg>
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18 12 32l12 14"/><path d="M40 18l12 14-12 14"/><path d="M36 16l-8 32"/></svg>
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="36" rx="4"/><path d="M18 26l6 6-6 6M28 38h12"/></svg>
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="16" rx="16" ry="6"/><path d="M16 16v10c0 3.3 7.2 6 16 6s16-2.7 16-6V16"/><path d="M16 26v10c0 3.3 7.2 6 16 6s16-2.7 16-6V26"/><path d="M16 36v10c0 3.3 7.2 6 16 6s16-2.7 16-6V36"/></svg>
+</div>
+
+<div id="intro">
+  <div class="logo"><svg viewBox="0 0 160 160"><circle class="ring" cx="80" cy="80" r="70" transform="rotate(-90 80 80)"/></svg><div class="mono">GKS</div></div>
+  <div class="ttl" id="ttl"></div>
+  <div class="tag" id="tag">আইসিটি কোচিং সেন্টার</div>
+</div>
+
+<div id="main">
+  <div class="w">
+    <h1 id="title">GKS ICT – মাসিক ফি জমা</h1>
+    <div class="sub" id="subtitle">নিচের ফর্মটি পূরণ করে জমা দিন</div>
+    <div class="card">
+      <form id="feeForm">
+        <label id="lName">স্টুডেন্টের নাম *</label>
+        <input id="name" required>
+        <label id="lMobile">মোবাইল নম্বর *</label>
+        <input id="mobile" required inputmode="tel">
+        <label id="lClass">ক্লাস *</label>
+        <select id="className" required>
+          <option value=""></option>
+          <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+          <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+          <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+          <option>Class 10</option>
+          <option>HSC 1st Year (Class 11)</option>
+          <option>HSC 2nd Year (Class 12)</option>
+          <option>Honours 1st Year</option><option>Honours 2nd Year</option>
+          <option>Honours 3rd Year</option><option>Honours 4th Year</option>
+          <option>Masters</option>
+        </select>
+        <label id="lMonth">যে মাসের ফি *</label>
+        <select id="month" required>
+          <option value=""></option>
+          <option value="January">জানুয়ারি</option>
+          <option value="February">ফেব্রুয়ারি</option>
+          <option value="March">মার্চ</option>
+          <option value="April">এপ্রিল</option>
+          <option value="May">মে</option>
+          <option value="June">জুন</option>
+          <option value="July">জুলাই</option>
+          <option value="August">আগস্ট</option>
+          <option value="September">সেপ্টেম্বর</option>
+          <option value="October">অক্টোবর</option>
+          <option value="November">নভেম্বর</option>
+          <option value="December">ডিসেম্বর</option>
+        </select>
+        <label id="lFee">ফি-এর পরিমাণ (৳) *</label>
+        <input id="fee" required inputmode="numeric">
+        <label id="lDate">তারিখ (স্বয়ংক্রিয়)</label>
+        <input id="date" readonly>
+        <button type="submit" id="btn">জমা দিন</button>
+      </form>
+      <div class="msg" id="msg"></div>
+      <div class="left" id="left"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ✅ আপনার Apps Script Web App URL
+   ========================================================= */
+var API_URL = "https://script.google.com/macros/s/AKfycbyYvzxuIhFeCMVS38xNMuEqwp_boUaQlu1LMkm4l2p6yE4nefya6KWw__pfneNPVmI/exec";
+
+var $=function(i){return document.getElementById(i)};
+var DAILY_DEVICE_LIMIT=3;
+
+/* ডার্ক মোড */
+(function(){
+  var btn=document.getElementById('themeToggle');if(!btn)return;
+  var saved=null;try{saved=localStorage.getItem('gks-theme')}catch(e){}
+  var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches;
+  var theme=saved||(prefersDark?'dark':'light');
+  function apply(t){document.documentElement.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️':'🌙';}
+  apply(theme);
+  btn.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    apply(next);try{localStorage.setItem('gks-theme',next)}catch(e){}
+  });
+})();
+
+/* ভাষা */
+var LANG={
+  bn:{title:"GKS ICT – মাসিক ফি জমা",subtitle:"নিচের ফর্মটি পূরণ করে জমা দিন",name:"স্টুডেন্টের নাম *",namePh:"সম্পূর্ণ নাম",mobile:"মোবাইল নম্বর *",mobilePh:"01XXXXXXXXX",cls:"ক্লাস *",clsPh:"-- ক্লাস নির্বাচন করুন --",month:"যে মাসের ফি *",monthPh:"-- মাস নির্বাচন করুন --",fee:"ফি-এর পরিমাণ (৳) *",feePh:"যেমন: 500",date:"তারিখ (স্বয়ংক্রিয়)",btn:"জমা দিন",btnLoading:"জমা হচ্ছে...",errMobileLen:function(n){return "আপনি "+n+" ডিজিট দিয়েছেন। মোবাইল নম্বর ১১ ডিজিট হতে হবে (01XXXXXXXXX)।";},errMobileStart:"মোবাইল নম্বর 01 দিয়ে শুরু হতে হবে।",errClass:"ক্লাস নির্বাচন করুন।",errMonth:"মাস নির্বাচন করুন।",left:function(n){return n>0?"আজ এই ডিভাইস থেকে আর "+n+" জনের তথ্য জমা দেওয়া যাবে।":"আজকের সীমা (৩ জন) শেষ। আগামীকাল আবার চেষ্টা করুন।";},limitEnd:"আজকের সীমা শেষ। আগামীকাল আবার চেষ্টা করুন।",fail:"সমস্যা: ",ok:"সফলভাবে জমা হয়েছে!"},
+  en:{title:"GKS ICT – Monthly Fee",subtitle:"Fill the form below and submit",name:"Student Name *",namePh:"Full name",mobile:"Mobile Number *",mobilePh:"01XXXXXXXXX",cls:"Class *",clsPh:"-- Select Class --",month:"Fee Month *",monthPh:"-- Select Month --",fee:"Fee Amount (৳) *",feePh:"e.g. 500",date:"Date (auto)",btn:"Submit",btnLoading:"Submitting...",errMobileLen:function(n){return "You entered "+n+" digits. Mobile number must be 11 digits (01XXXXXXXXX).";},errMobileStart:"Mobile number must start with 01.",errClass:"Please select a class.",errMonth:"Please select a month.",left:function(n){return n>0?"You can submit "+n+" more student(s) from this device today.":"Today's limit (3) is over. Please try again tomorrow.";},limitEnd:"Today's limit is over. Please try again tomorrow.",fail:"Error: ",ok:"Submitted successfully!"}
+};
+var cur="bn";function T(k){return LANG[cur][k]}
+
+function applyLang(l){
+  cur=l;document.documentElement.lang=l;
+  $("title").textContent=T("title");$("subtitle").textContent=T("subtitle");
+  $("lName").textContent=T("name");$("name").placeholder=T("namePh");
+  $("lMobile").textContent=T("mobile");$("mobile").placeholder=T("mobilePh");
+  $("lClass").textContent=T("cls");$("className").options[0].text=T("clsPh");
+  $("lMonth").textContent=T("month");$("month").options[0].text=T("monthPh");
+  $("lFee").textContent=T("fee");$("fee").placeholder=T("feePh");
+  $("lDate").textContent=T("date");$("btn").textContent=T("btn");
+  $("tag").textContent=l==="bn"?"আইসিটি কোচিং সেন্টার":"ICT Coaching Center";
+  Array.prototype.forEach.call(document.querySelectorAll("#langSwitch button"),function(b){b.classList.toggle("on",b.getAttribute("data-lang")===l)});
+  try{localStorage.setItem("gks-lang",l)}catch(e){}
+  refreshLimitUI();
+}
+document.getElementById("langSwitch").addEventListener("click",function(e){var b=e.target.closest("button[data-lang]");if(b)applyLang(b.getAttribute("data-lang"))});
+try{var saved=localStorage.getItem("gks-lang");applyLang(saved||"bn")}catch(e){applyLang("bn")}
+
+/* ডিভাইস-লিমিট */
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function getDeviceCount(){try{var o=JSON.parse(localStorage.getItem("gks-device-count")||"{}");return o.date===todayKey()?(o.count||0):0}catch(e){return 0}}
+function bumpDeviceCount(){try{var c=getDeviceCount()+1;localStorage.setItem("gks-device-count",JSON.stringify({date:todayKey(),count:c}));return c}catch(e){return -1}}
+function deviceRemaining(){return Math.max(0,DAILY_DEVICE_LIMIT-getDeviceCount())}
+function isDeviceLocked(){return getDeviceCount()>=DAILY_DEVICE_LIMIT}
+
+function refreshLimitUI(){
+  var rem=deviceRemaining();$("left").textContent=T("left")(rem);
+  var locked=isDeviceLocked();
+  $("btn").disabled=locked;
+  $("btn").textContent=locked?T("limitEnd"):T("btn");
+  ["name","mobile","className","month","fee"].forEach(function(id){$(id).disabled=locked});
+}
+
+/* বাইনারি */
+(function(){
+  var box=document.getElementById('bin-bg');var total=window.innerWidth<640?18:34;
+  for(var i=0;i<total;i++){
+    var s=document.createElement('span');s.textContent=Math.random()<0.5?'0':'1';
+    var size=14+Math.random()*22;s.style.fontSize=size+'px';s.style.left=Math.random()*100+'vw';s.style.bottom='-40px';
+    var dur=10+Math.random()*14;s.style.animationDuration=dur+'s';s.style.animationDelay=(Math.random()*dur)+'s';
+    s.style.opacity=0.35+Math.random()*0.5;box.appendChild(s);
+  }
+})();
+
+/* তারিখ */
+function setDate(){var d=new Date();$("date").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+setDate();
+
+/* Intro */
+function showForm(){
+  var intro=$("intro");if(intro)intro.classList.add("out");
+  setTimeout(function(){if(intro)intro.remove();$("main").classList.add("show");refreshLimitUI()},700);
+}
+var t=$("ttl");"G.K.S iCT HOME".split("").forEach(function(c,i){var s=document.createElement("span");s.textContent=c;s.style.setProperty("--i",i);t.appendChild(s)});
+setTimeout(showForm,3600);
+
+/* ফর্মে আলো */
+(function(){
+  var card=document.querySelector('.card');if(!card)return;
+  var timer=null;
+  function lightOn(){card.classList.add('lit');clearTimeout(timer);timer=setTimeout(function(){card.classList.remove('lit')},4000)}
+  function lightOff(){clearTimeout(timer);card.classList.remove('lit')}
+  card.addEventListener('focusin',lightOn);
+  card.addEventListener('input',lightOn);
+  card.addEventListener('change',lightOn);
+  card.addEventListener('pointerdown',lightOn);
+  document.addEventListener('pointerdown',function(e){if(!card.contains(e.target))lightOff()});
+})();
+
+/* =========================================================
+   সাবমিট → fetch POST → Apps Script → Google Sheet
+   ========================================================= */
+$("feeForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var msg=$("msg"),btn=$("btn");
+
+  if(isDeviceLocked()){msg.textContent=T("limitEnd");msg.className="msg err";refreshLimitUI();return}
+
+  var raw=$("mobile").value.replace(/\D/g,"");
+  if(raw.length!==11){msg.textContent=T("errMobileLen")(raw.length);msg.className="msg err";return}
+  if(raw.indexOf("01")!==0){msg.textContent=T("errMobileStart");msg.className="msg err";return}
+  if(!$("className").value){msg.textContent=T("errClass");msg.className="msg err";return}
+  if(!$("month").value){msg.textContent=T("errMonth");msg.className="msg err";return}
+
+  var data={name:$("name").value.trim(),mobile:raw,className:$("className").value,month:$("month").value,fee:$("fee").value.trim(),date:$("date").value,lang:cur};
+
+  btn.disabled=true;btn.textContent=T("btnLoading");
+
+  fetch(API_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(data)
+  }).then(function(){
+    msg.textContent=T("ok");
+    msg.className="msg ok";
+    bumpDeviceCount();
+    $("feeForm").reset();
+    setDate();
+    refreshLimitUI();
+  }).catch(function(err){
+    msg.textContent=T("fail")+err.message;
+    msg.className="msg err";
+    refreshLimitUI();
+  });
+});
+</script>
+</body>
+</html>
